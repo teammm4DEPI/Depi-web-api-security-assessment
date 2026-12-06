@@ -1,4 +1,4 @@
-﻿# DEPI Week 01 - Burp Suite Project Deliverables
+# DEPI Week 01 - Burp Suite Project Deliverables
 
 This folder contains the Burp Suite Professional project file reconstructed from the
 **DEPI Week 01 report** and the validation screenshots that prove it opens with the
@@ -13,7 +13,7 @@ expected traffic and scope.
 **SHA-256 of `DEPI_Week_01.burp`**
 
 ```
-DDDD715E6F6AE07BE1D27F8AE3FE9634A2FA54AEA744821D2AF19E5C06AB8063
+E70153976BA5050148FD16125DC98A30A4FF35CEA53E387F16D992B95F435407
 ```
 
 ---
@@ -116,3 +116,4 @@ The enumeration evidence (`6373` vs `6375` response length) is in the history.
 
 Only PortSwigger Web Security Academy labs (explicitly authorised practice targets) were touched.
 No production system, third-party account, or private data was accessed during this work.
+
