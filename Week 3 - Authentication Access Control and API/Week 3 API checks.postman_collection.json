@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "DEPI Week 3 | API baseline checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Two read-only requests transcribed from the Week 3 register (p. 60). M01 and M02 used separate lab instances with a logged-in test account. Set the respective base URL, provide the test session locally, and set productId to a known product in M02. HTTP 200 is the documented baseline. Review the response for the API documentation or the expected product price. The full ten observations and their evidence IDs are in the report. This collection has not been run against a remediated build."
+  },
+  "variable": [
+    {
+      "key": "m01BaseUrl",
+      "value": "https://m01.example.invalid"
+    },
+    {
+      "key": "m02BaseUrl",
+      "value": "https://m02.example.invalid"
+    },
+    {
+      "key": "productId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "M01-04 | Read API documentation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{m01BaseUrl}}/api/",
+          "host": [
+            "{{m01BaseUrl}}"
+          ],
+          "path": [
+            "api",
+            ""
+          ]
+        },
+        "description": "Week 3, p. 60, evidence M01-04 to M01-05. Expected content: interactive API documentation."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Baseline response is HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "M02-01 | Read the product price",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{m02BaseUrl}}/api/products/{{productId}}/price",
+          "host": [
+            "{{m02BaseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            "{{productId}}",
+            "price"
+          ]
+        },
+        "description": "Week 3, p. 60, evidence M02-08. Compare the returned price with the expected catalog price for the selected product."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Baseline response is HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
