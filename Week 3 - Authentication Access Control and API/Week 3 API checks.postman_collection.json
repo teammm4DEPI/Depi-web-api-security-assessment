@@ -16,6 +16,11 @@
     {
       "key": "productId",
       "value": ""
+    },
+    {
+      "key": "sessionCookie",
+      "value": "",
+      "description": "Enter the current lab session value locally. Do not commit a real cookie."
     }
   ],
   "item": [
@@ -23,7 +28,12 @@
       "name": "M01-04 | Read API documentation",
       "request": {
         "method": "GET",
-        "header": [],
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{sessionCookie}}"
+          }
+        ],
         "url": {
           "raw": "{{m01BaseUrl}}/api/",
           "host": [
@@ -54,7 +64,12 @@
       "name": "M02-01 | Read the product price",
       "request": {
         "method": "GET",
-        "header": [],
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{sessionCookie}}"
+          }
+        ],
         "url": {
           "raw": "{{m02BaseUrl}}/api/products/{{productId}}/price",
           "host": [
